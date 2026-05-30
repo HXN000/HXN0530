@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系方式 - 何炫楠UI设计师</title>
+    <link rel="icon" href="image/tubiao.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .contact-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .contact-intro {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .contact-intro h2 {
+            font-size: 2.5rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-intro h2 span {
+            color: var(--primary-color);
+        }
+
+        .contact-intro p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        .contact-main {
+            display: flex;
+            gap: 3rem;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .contact-left {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .contact-right {
+            flex: 1;
+            max-width: 450px;
+        }
+
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.2rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .contact-item:hover {
+            transform: translateX(8px);
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.15);
+        }
+
+        .contact-item:hover .contact-icon {
+            transform: scale(1.1);
+        }
+
+        .contact-item:hover .contact-text {
+            color: var(--primary-light);
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .contact-info-item {
+            flex: 1;
+        }
+
+        .contact-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-text {
+            font-size: 1rem;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .contact-qrcode {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid var(--border-color);
+        }
+
+        .message-form {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+        }
+
+        .message-form h3 {
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 0.9rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .form-hint {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 1rem;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            color: var(--primary-light);
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-message i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .success-message h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .success-message p {
+            color: var(--text-secondary);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .contact-main {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-left,
+            .contact-right {
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .contact-intro h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="glass-sm">
+            <div class="nav-container">
+                <div class="logo">何炫楠</div>
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="works.html">个人作品</a></li>
+                    <li><a href="resume.html">个人履历</a></li>
+                    <li><a href="contact.html" class="active">联系方式</a></li>
+                </ul>
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page-content">
+        <section class="section">
+            <div class="contact-wrapper">
+                <div class="contact-intro">
+                    <h2>联系 <span>方式</span></h2>
+                    <p>期待与你合作，一起创造更多可能</p>
+                </div>
+
+                <div class="contact-main">
+                    <div class="contact-left">
+                        <div class="contact-list">
+                            <a href="mailto:hexuannan@163.com" class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="contact-info-item">
+                                    <div class="contact-label">电子邮箱</div>
+                                    <div class="contact-text">hexuannan@163.com</div>
+                                </div>
+                            </a>
+
+                            <a href="tel:13800008888" class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div class="contact-info-item">
+                                    <div class="contact-label">手机号码</div>
+                                    <div class="contact-text">138 XXXX 8888</div>
+                                </div>
+                            </a>
+
+                            <div class="contact-item" id="wechatItem">
+                                <div class="contact-icon">
+                                    <i class="fab fa-weixin"></i>
+                                </div>
+                                <div class="contact-info-item">
+                                    <div class="contact-label">微信</div>
+                                    <div class="contact-text">hexuannan888</div>
+                                </div>
+                                <img src="image/wechat-qrcode.png" alt="微信二维码" class="contact-qrcode" id="wechatQrcode">
+                            </div>
+
+                            <a href="https://www.zcool.com.cn/" target="_blank" class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-palette"></i>
+                                </div>
+                                <div class="contact-info-item">
+                                    <div class="contact-label">作品集</div>
+                                    <div class="contact-text">站酷/ZCOOL</div>
+                                </div>
+                            </a>
+
+                            <a href="https://www.behance.net/" target="_blank" class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fab fa-behance"></i>
+                                </div>
+                                <div class="contact-info-item">
+                                    <div class="contact-label">Behance</div>
+                                    <div class="contact-text">Behance 作品集</div>
+                                </div>
+                            </a>
+
+                            <a href="https://www.xiaohongshu.com/" target="_blank" class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <div class="contact-info-item">
+                                    <div class="contact-label">小红书</div>
+                                    <div class="contact-text">设计灵感分享</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-right">
+                        <div class="message-form" id="messageForm">
+                            <h3>给我留言</h3>
+                            <form id="contactForm">
+                                <div class="form-group">
+                                    <label for="name">姓名</label>
+                                    <input type="text" id="name" placeholder="请输入您的姓名" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">邮箱</label>
+                                    <input type="email" id="email" placeholder="请输入您的邮箱" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="message">留言内容</label>
+                                    <textarea id="message" placeholder="请输入您想说的话..." required></textarea>
+                                </div>
+                                <button type="submit" class="submit-btn">提交留言</button>
+                            </form>
+                            <p class="form-hint">留言后我会尽快回复你～</p>
+                        </div>
+
+                        <div class="success-message" id="successMessage">
+                            <i class="fas fa-check-circle"></i>
+                            <h4>提交成功！</h4>
+                            <p>感谢你的留言，我会尽快回复你～</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass-sm">
+        <div class="social-links">
+            <a href="#" target="_blank"><i class="fab fa-behance"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-dribbble"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+        <ul class="footer-links">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="works.html">个人作品</a></li>
+            <li><a href="resume.html">个人履历</a></li>
+            <li><a href="contact.html">联系方式</a></li>
+        </ul>
+        <p>感谢浏览</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('messageForm').style.display = 'none';
+            document.getElementById('successMessage').classList.add('show');
+        });
+    </script>
+</body>
+</html>

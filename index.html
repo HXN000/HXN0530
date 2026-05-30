@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>何炫楠 - UI设计师个人官网</title>
+    <link rel="icon" href="image/tubiao.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 首页瀑布流布局 */
+        .masonry-grid-home {
+            column-count: 3;
+            column-gap: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .masonry-grid-home {
+                column-count: 2;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .masonry-grid-home {
+                column-count: 1;
+            }
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        .work-card-v2 {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .work-card-v2:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .work-card-v2 img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .work-card-v2:hover img {
+            transform: scale(1.05);
+        }
+
+        .work-card-content {
+            padding: 1.2rem;
+        }
+
+        .work-card-content h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .work-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .work-tag {
+            padding: 4px 10px;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary-light);
+            border-radius: 12px;
+            font-size: 0.75rem;
+        }
+
+        .work-intro {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 3rem 1.2rem 1.2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            color: white;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .work-card-v2:hover .work-intro {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="glass-sm">
+            <div class="nav-container">
+                <div class="logo">何炫楠</div>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">首页</a></li>
+                    <li><a href="works.html">个人作品</a></li>
+                    <li><a href="resume.html">个人履历</a></li>
+                    <li><a href="contact.html">联系方式</a></li>
+                </ul>
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>嗨，我是 <span>何炫楠</span><br>UI设计师 · 创造卓越数字体验</h1>
+                <p>2025年本科毕业，熟练掌握平面设计、UI设计及视频制作相关技能。擅长从用户需求出发，结合视觉美感与实用性，主导或独立完成多个设计项目。兼具前端基础与AIGC辅助设计能力，注重细节打磨与效率提升。</p>
+                <div class="hero-buttons">
+                    <a href="works.html" class="btn btn-primary">
+                        <i class="fas fa-briefcase"></i> 查看作品
+                    </a>
+                    <a href="contact.html" class="btn btn-secondary">
+                        <i class="fas fa-envelope"></i> 联系我
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="avatar">
+                    <img src="image/touxiang.webp" alt="何炫楠头像">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">专业 <span>技能</span></h2>
+        <div class="skills-grid">
+            <div class="skill-card glass">
+                <i class="fas fa-paint-brush"></i>
+                <h3>UI设计</h3>
+                <p>熟练使用PS、Figma，高效完成UI界面、图标、视觉素材设计</p>
+            </div>
+            <div class="skill-card glass">
+                <i class="fas fa-robot"></i>
+                <h3>AIGC应用</h3>
+                <p>熟练运用Midjourney、SD等工具提升设计创意与效率</p>
+            </div>
+            <div class="skill-card glass">
+                <i class="fas fa-video"></i>
+                <h3>视频制作</h3>
+                <p>掌握剪映、PR等工具，可独立完成短视频、宣传视频制作</p>
+            </div>
+            <div class="skill-card glass">
+                <i class="fas fa-code"></i>
+                <h3>前端基础</h3>
+                <p>掌握HTML/CSS/JS基础，配合前端开发确保设计落地</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">精选 <span>作品</span></h2>
+        <div class="works-preview">
+            <div class="masonry-grid masonry-grid-home">
+                <div class="masonry-item">
+                    <div class="work-card-v2 glass" onclick="location.href='work-detail-1.html'">
+                        <img src="image/zuopin1-fengmian1.svg" alt="生活服务APP设计">
+                        <div class="work-card-content">
+                            <h3>生活服务APP设计</h3>
+                            <div class="work-tags">
+                                <span class="work-tag">UI设计</span>
+                                <span class="work-tag">移动端</span>
+                            </div>
+                        </div>
+                        <div class="work-intro">主导本地生活服务APP全流程UI设计，用户留存率提升15%</div>
+                    </div>
+                </div>
+                <div class="masonry-item">
+                    <div class="work-card-v2 glass" onclick="location.href='work-detail-2.html'">
+                        <img src="image/zuopin1-fengmian2.svg" alt="企业官网设计">
+                        <div class="work-card-content">
+                            <h3>企业官网设计</h3>
+                            <div class="work-tags">
+                                <span class="work-tag">UI/UX</span>
+                                <span class="work-tag">网页端</span>
+                            </div>
+                        </div>
+                        <div class="work-intro">独立负责科技公司官网UI/UX全案设计，曝光度提升30%</div>
+                    </div>
+                </div>
+                <div class="masonry-item">
+                    <div class="work-card-v2 glass" onclick="location.href='work-detail-3.html'">
+                        <img src="image/zuopin1-fengmian3.svg" alt="品牌视觉形象设计">
+                        <div class="work-card-content">
+                            <h3>品牌视觉形象设计</h3>
+                            <div class="work-tags">
+                                <span class="work-tag">品牌设计</span>
+                                <span class="work-tag">VI系统</span>
+                            </div>
+                        </div>
+                        <div class="work-intro">独立负责文创品牌全套视觉形象设计，品牌辨识度提升40%</div>
+                    </div>
+                </div>
+                <div class="masonry-item">
+                    <div class="work-card-v2 glass" onclick="location.href='work-detail-4.html'">
+                        <img src="image/zuopin1-fengmian4.svg" alt="B端后台系统设计">
+                        <div class="work-card-content">
+                            <h3>B端后台系统设计</h3>
+                            <div class="work-tags">
+                                <span class="work-tag">UI设计</span>
+                                <span class="work-tag">B端</span>
+                            </div>
+                        </div>
+                        <div class="work-intro">参与电商后台管理系统UI设计，操作效率提升20%</div>
+                    </div>
+                </div>
+                <div class="masonry-item">
+                    <div class="work-card-v2 glass" onclick="location.href='work-detail-5.html'">
+                        <img src="image/zuopin1-fengmian5.svg" alt="品牌宣传视频">
+                        <div class="work-card-content">
+                            <h3>品牌宣传视频</h3>
+                            <div class="work-tags">
+                                <span class="work-tag">视频制作</span>
+                                <span class="work-tag">剪辑</span>
+                            </div>
+                        </div>
+                        <div class="work-intro">独立完成品牌宣传短视频全流程制作，播放量5000+</div>
+                    </div>
+                </div>
+                <div class="masonry-item">
+                    <div class="work-card-v2 glass" onclick="location.href='work-detail-6.html'">
+                        <img src="image/zuopin1-fengmian6.svg" alt="活动H5设计">
+                        <div class="work-card-content">
+                            <h3>活动H5设计</h3>
+                            <div class="work-tags">
+                                <span class="work-tag">UI设计</span>
+                                <span class="work-tag">H5</span>
+                            </div>
+                        </div>
+                        <div class="work-intro">独立负责品牌促销活动H5设计，优惠券领取率达60%+</div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="works.html" class="btn btn-primary">查看更多作品</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="glass-sm">
+        <div class="social-links">
+            <a href="#" target="_blank"><i class="fab fa-behance"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-dribbble"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+        <ul class="footer-links">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="works.html">个人作品</a></li>
+            <li><a href="resume.html">个人履历</a></li>
+            <li><a href="contact.html">联系方式</a></li>
+        </ul>
+        <p>&copy; 2025 何炫楠. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

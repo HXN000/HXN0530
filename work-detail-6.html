@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>活动H5界面设计 - 作品详情</title>
+    <link rel="icon" href="image/tubiao.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .detail-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .detail-left {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+
+        .detail-right {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+
+        .detail-image {
+            width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .detail-video {
+            margin-top: 2rem;
+            width: 100%;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .detail-video iframe {
+            width: 100%;
+            height: 315px;
+            display: block;
+        }
+
+        .video-description {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            border: 1px solid var(--border-color);
+        }
+
+        .detail-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .detail-category {
+            display: inline-block;
+            padding: 6px 16px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--border-radius-sm);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+
+        .detail-section {
+            margin-bottom: 2rem;
+        }
+
+        .detail-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detail-section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            grid-column: 1 / -1;
+        }
+
+        .back-link i {
+            font-weight: 700;
+        }
+
+        .back-link:hover {
+            color: var(--primary-light);
+            transform: translateX(-5px);
+        }
+
+        @media (max-width: 1024px) {
+            .detail-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .detail-left,
+            .detail-right {
+                position: static;
+            }
+
+            .detail-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="glass-sm">
+            <div class="nav-container">
+                <div class="logo">Designer</div>
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="works.html" class="active">个人作品</a></li>
+                    <li><a href="resume.html">个人履历</a></li>
+                    <li><a href="contact.html">联系方式</a></li>
+                </ul>
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page-content">
+        <div class="detail-container">
+            <a href="works.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> 返回作品列表
+            </a>
+            <div class="detail-left">
+                <img class="detail-image" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=saas%20data%20analytics%20dashboard%20design%20dark%20theme%20charts%20graphs%20business%20intelligence%20long%20vertical&image_size=portrait_16_9" alt="数据仪表盘设计">
+                <div class="detail-video">
+                    <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=116550010999111&bvid=BV1sR5768EHw&cid=38237503687&p=1&high_quality=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+                </div>
+                <p class="video-description">这是一个展示设计过程的视频，详细记录了从需求分析到最终交付的完整流程，包括用户研究、草图绘制、原型设计、视觉设计等环节。通过这个视频，您可以了解设计师的创作思路和工作方法。</p>
+            </div>
+            <div class="detail-right">
+                <h1 class="detail-title">活动H5界面设计</h1>
+                <span class="detail-category">UI设计 / H5</span>
+                
+                <div class="detail-section">
+                    <h3><i class="fas fa-info-circle"></i> 项目背景</h3>
+                    <p>独立负责品牌促销活动H5全流程设计，聚焦活动转化率提升，定调"活泼、吸睛"视觉风格，核心贡献是通过视觉设计与交互优化，吸引用户参与，达成活动目标。</p>
+                </div>
+                
+                <div class="detail-section">
+                    <h3><i class="fas fa-book-open"></i> 项目介绍</h3>
+                    <p>结合促销活动需求，独立定调视觉风格与交互逻辑，重点设计活动封面、优惠券领取等核心场景，强化视觉吸引力。自主设计活动素材与页面，结合AIGC生成氛围素材，提升用户参与意愿。全程负责H5多设备适配调试，精准解决显示漏洞，确保用户操作流畅。测试交互效果并优化，推动优惠券领取率提升，助力活动达成预期目标。</p>
+                </div>
+                
+                <div class="detail-section">
+                    <h3><i class="fas fa-lightbulb"></i> 项目成果</h3>
+                    <p>完成H5全页面设计交付，活动上线后优惠券领取率达60%以上，用户参与度超出预期，有效提升活动转化率。</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="glass-sm">
+        <div class="social-links">
+            <a href="#" target="_blank"><i class="fab fa-behance"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-dribbble"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+        <ul class="footer-links">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="works.html">个人作品</a></li>
+            <li><a href="resume.html">个人履历</a></li>
+            <li><a href="contact.html">联系方式</a></li>
+        </ul>
+        <p>&copy; 2024 Designer. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

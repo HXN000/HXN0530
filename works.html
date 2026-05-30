@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人作品 - 何炫楠UI设计师</title>
+    <link rel="icon" href="image/tubiao.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 分类筛选栏 */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 24px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-btn:hover {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary-light);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-color: transparent;
+        }
+
+        /* 2行3列布局 */
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            justify-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .masonry-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .masonry-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 作品卡片 */
+        .masonry-item {
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .work-card-v2 {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .work-card-v2:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .work-card-v2 img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .work-card-v2:hover img {
+            transform: scale(1.05);
+        }
+
+        .work-card-content {
+            padding: 1.2rem;
+        }
+
+        .work-card-content h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .work-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .work-tag {
+            padding: 4px 10px;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary-light);
+            border-radius: 12px;
+            font-size: 0.75rem;
+        }
+
+        /* Hover介绍 */
+        .work-intro {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 3rem 1.2rem 1.2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            color: white;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .work-card-v2:hover .work-intro {
+            opacity: 1;
+        }
+
+        /* 弹窗 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 2rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            max-width: 90vw;
+            max-height: 90vh;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-image-container {
+            flex: 1;
+            overflow: auto;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-image {
+            max-width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+        }
+
+        .modal-info {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .modal-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .modal-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .modal-nav:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-nav.prev {
+            left: 1rem;
+        }
+
+        .modal-nav.next {
+            right: 1rem;
+        }
+
+        /* 查看更多按钮 */
+        .load-more {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .load-more-btn {
+            padding: 12px 40px;
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            border-radius: 30px;
+            color: var(--primary-light);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .load-more-btn:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-color: transparent;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="glass-sm">
+            <div class="nav-container">
+                <div class="logo">何炫楠</div>
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="works.html" class="active">个人作品</a></li>
+                    <li><a href="resume.html">个人履历</a></li>
+                    <li><a href="contact.html">联系方式</a></li>
+                </ul>
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page-content">
+        <section class="section works-page">
+            <h2 class="section-title">个人 <span>作品</span></h2>
+            
+            <!-- 分类筛选 -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">全部</button>
+                <button class="filter-btn" data-filter="ui">UI 设计</button>
+                <button class="filter-btn" data-filter="poster">海报设计</button>
+                <button class="filter-btn" data-filter="illustration">插画设计</button>
+                <button class="filter-btn" data-filter="web">网页设计</button>
+            </div>
+
+            <!-- 瀑布流作品展示 -->
+            <div class="masonry-grid" id="worksGrid">
+                <div class="masonry-item" data-category="ui">
+                    <div class="work-card-v2 glass" onclick="location.href='work-detail-1.html'">
+                        <img src="image/zuopin1-fengmian1.svg" alt="生活服务APP设计">
+                        <div class="work-card-content">
+                            <h3>生活服务APP设计</h3>
+                            <div class="work-tags">
+                                <span class="work-tag">UI设计</span>
+                                <span class="work-tag">移动端</span>
+                            </div>
+                        </div>
+                        <div class="work-intro">主导本地生活服务APP全流程UI设计，用户留存率提升15%</div>
+                    </div>
+                </div>
+                <div class="masonry-item" data-category="web">
+                    <div class="work-card-v2 glass" onclick="location.href='work-detail-2.html'">
+                        <img src="image/zuopin1-fengmian2.svg" alt="企业官网设计">
+                        <div class="work-card-content">
+                            <h3>企业官网设计</h3>
+                            <div class="work-tags">
+                                <span class="work-tag">UI/UX</span>
+                                <span class="work-tag">网页端</span>
+                            </div>
+                        </div>
+                        <div class="work-intro">独立负责科技公司官网UI/UX全案设计，曝光度提升30%</div>
+                    </div>
+                </div>
+                <div class="masonry-item" data-category="ui">
+                    <div class="work-card-v2 glass" onclick="location.href='work-detail-3.html'">
+                        <img src="image/zuopin1-fengmian3.svg" alt="品牌视觉形象设计">
+                        <div class="work-card-content">
+                            <h3>品牌视觉形象设计</h3>
+                            <div class="work-tags">
+                                <span class="work-tag">品牌设计</span>
+                                <span class="work-tag">VI系统</span>
+                            </div>
+                        </div>
+                        <div class="work-intro">独立负责文创品牌全套视觉形象设计，品牌辨识度提升40%</div>
+                    </div>
+                </div>
+                <div class="masonry-item" data-category="web">
+                    <div class="work-card-v2 glass" onclick="location.href='work-detail-4.html'">
+                        <img src="image/zuopin1-fengmian4.svg" alt="B端后台系统设计">
+                        <div class="work-card-content">
+                            <h3>B端后台系统设计</h3>
+                            <div class="work-tags">
+                                <span class="work-tag">UI设计</span>
+                                <span class="work-tag">B端</span>
+                            </div>
+                        </div>
+                        <div class="work-intro">参与电商后台管理系统UI设计，操作效率提升20%</div>
+                    </div>
+                </div>
+                <div class="masonry-item" data-category="ui">
+                    <div class="work-card-v2 glass" onclick="location.href='work-detail-5.html'">
+                        <img src="image/zuopin1-fengmian5.svg" alt="品牌宣传视频">
+                        <div class="work-card-content">
+                            <h3>品牌宣传视频</h3>
+                            <div class="work-tags">
+                                <span class="work-tag">视频制作</span>
+                                <span class="work-tag">剪辑</span>
+                            </div>
+                        </div>
+                        <div class="work-intro">独立完成品牌宣传短视频全流程制作，播放量5000+</div>
+                    </div>
+                </div>
+                <div class="masonry-item" data-category="ui">
+                    <div class="work-card-v2 glass" onclick="location.href='work-detail-6.html'">
+                        <img src="image/zuopin1-fengmian6.svg" alt="活动H5设计">
+                        <div class="work-card-content">
+                            <h3>活动H5设计</h3>
+                            <div class="work-tags">
+                                <span class="work-tag">UI设计</span>
+                                <span class="work-tag">H5</span>
+                            </div>
+                        </div>
+                        <div class="work-intro">独立负责品牌促销活动H5设计，优惠券领取率达60%+</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 查看更多 -->
+            <div class="load-more">
+                <button class="load-more-btn">查看更多</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- 弹窗 -->
+    <div class="modal-overlay" id="modalOverlay">
+        <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+        <button class="modal-nav prev" id="modalPrev"><i class="fas fa-chevron-left"></i></button>
+        <button class="modal-nav next" id="modalNext"><i class="fas fa-chevron-right"></i></button>
+        <div class="modal-content">
+            <div class="modal-image-container">
+                <img src="" alt="" class="modal-image" id="modalImage">
+            </div>
+            <div class="modal-info">
+                <h3 id="modalTitle"></h3>
+                <p id="modalDesc"></p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="glass-sm">
+        <div class="social-links">
+            <a href="#" target="_blank"><i class="fab fa-behance"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-dribbble"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+        <ul class="footer-links">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="works.html">个人作品</a></li>
+            <li><a href="resume.html">个人履历</a></li>
+            <li><a href="contact.html">联系方式</a></li>
+        </ul>
+        <p>&copy; 2025 何炫楠. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // 作品数据
+        const worksData = [
+            { title: '生活服务APP设计', desc: '主导本地生活服务APP全流程UI设计 - 用户留存率提升15%', image: 'image/zuopin1-fengmian1.svg' },
+            { title: '企业官网设计', desc: '独立负责科技公司官网UI/UX全案设计 - 曝光度提升30%', image: 'image/zuopin1-fengmian2.svg' },
+            { title: '品牌视觉形象设计', desc: '独立负责文创品牌全套视觉形象设计 - 品牌辨识度提升40%', image: 'image/zuopin1-fengmian3.svg' },
+            { title: 'B端后台系统设计', desc: '参与电商后台管理系统UI设计 - 操作效率提升20%', image: 'image/zuopin1-fengmian4.svg' },
+            { title: '品牌宣传视频', desc: '独立完成品牌宣传短视频全流程制作 - 播放量5000+', image: 'image/zuopin1-fengmian5.svg' },
+            { title: '活动H5设计', desc: '独立负责品牌促销活动H5设计 - 优惠券领取率达60%+', image: 'image/zuopin1-fengmian6.svg' }
+        ];
+
+        // 分类筛选
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const masonryItems = document.querySelectorAll('.masonry-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+                masonryItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 弹窗功能
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalImage = document.getElementById('modalImage');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalClose = document.getElementById('modalClose');
+        const modalPrev = document.getElementById('modalPrev');
+        const modalNext = document.getElementById('modalNext');
+        const workCards = document.querySelectorAll('.work-card-v2');
+
+        let currentIndex = 0;
+        let visibleWorks = [];
+
+        function updateVisibleWorks() {
+            const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+            visibleWorks = Array.from(workCards).filter(card => {
+                const item = card.closest('.masonry-item');
+                return activeFilter === 'all' || item.dataset.category === activeFilter;
+            });
+        }
+
+        function openModal(index) {
+            updateVisibleWorks();
+            currentIndex = index;
+            const work = worksData[visibleWorks[currentIndex].dataset.index];
+            modalImage.src = work.image;
+            modalTitle.textContent = work.title;
+            modalDesc.textContent = work.desc;
+            modalOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function showPrev() {
+            currentIndex = (currentIndex - 1 + visibleWorks.length) % visibleWorks.length;
+            const work = worksData[visibleWorks[currentIndex].dataset.index];
+            modalImage.src = work.image;
+            modalTitle.textContent = work.title;
+            modalDesc.textContent = work.desc;
+        }
+
+        function showNext() {
+            currentIndex = (currentIndex + 1) % visibleWorks.length;
+            const work = worksData[visibleWorks[currentIndex].dataset.index];
+            modalImage.src = work.image;
+            modalTitle.textContent = work.title;
+            modalDesc.textContent = work.desc;
+        }
+
+        workCards.forEach((card, index) => {
+            card.addEventListener('click', () => openModal(index));
+        });
+
+        modalClose.addEventListener('click', closeModal);
+        modalPrev.addEventListener('click', (e) => { e.stopPropagation(); showPrev(); });
+        modalNext.addEventListener('click', (e) => { e.stopPropagation(); showNext(); });
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+
+        // 键盘导航
+        document.addEventListener('keydown', (e) => {
+            if (!modalOverlay.classList.contains('active')) return;
+            if (e.key === 'Escape') closeModal();
+            if (e.key === 'ArrowLeft') showPrev();
+            if (e.key === 'ArrowRight') showNext();
+        });
+    </script>
+</body>
+</html>
